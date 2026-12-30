@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyDay — Relais OAuth</title>
+</head>
+<body>
+  <p id="message">Page relais OAuth de MyDay</p>
+  <p id="fallback" hidden><a id="continue" rel="noreferrer" href="https://myday-4781.apps.grok.bot/">Continuer vers MyDay</a></p>
+  <noscript>
+    <p>Redirection vers MyDay…</p>
+    <p>Activez JavaScript pour terminer la connexion, ou <a rel="noreferrer" href="https://myday-4781.apps.grok.bot/">retournez sur MyDay</a>.</p>
+  </noscript>
+  <script>
+    (function () {
+      var incoming = new URLSearchParams(location.search);
+      var params = new URLSearchParams();
+      ["code", "state", "error", "error_description", "scope"].forEach(function (name) {
+        incoming.getAll(name).forEach(function (value) {
+          params.append(name, value);
+        });
+      });
+      var present = ["code", "state", "error", "error_description", "scope"].some(function (name) {
+        return incoming.has(name);
+      });
+      if (!present) return;
+      var destination = "https://myday-4781.apps.grok.bot/api/connectors/google/callback?" + params;
+      document.getElementById("message").textContent = "Redirection vers MyDay…";
+      document.getElementById("continue").href = destination;
+      document.getElementById("fallback").hidden = false;
+      location.replace("https://myday-4781.apps.grok.bot/api/connectors/google/callback?" + params);
+    })();
+  </script>
+</body>
+</html>
